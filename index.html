@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logopädie-Assistent – Startseite</title>
+<style>
+:root{
+  --green:#2F6F5E; --green2:#DDEFE8; --bg:#edf3f1; --card:#ffffff;
+  --line:#d7dfdb; --text:#24322d; --muted:#68736e; --yellow:#FFF2CC;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.start{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+.card{
+  width:min(980px,100%);
+  background:white;
+  border-radius:24px;
+  padding:34px;
+  box-shadow:0 4px 18px rgba(0,0,0,.10);
+}
+.brand{
+  background:var(--green);
+  color:white;
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:22px;
+}
+.brand h1{margin:0 0 10px;font-size:30px}
+.brand p{margin:4px 0;font-size:16px}
+.credit{
+  background:var(--green2);
+  border-left:6px solid var(--green);
+  padding:14px 18px;
+  border-radius:14px;
+  margin-bottom:22px;
+  font-size:16px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+.btn{
+  border:1px solid var(--line);
+  background:#f8faf9;
+  border-radius:18px;
+  padding:20px;
+  text-align:left;
+  cursor:pointer;
+  min-height:120px;
+}
+.btn:hover{outline:3px solid var(--green);background:var(--green2)}
+.btn h3{margin:0 0 8px;color:var(--green)}
+.small{font-size:13px;color:var(--muted);line-height:1.4}
+.footer{
+  margin-top:22px;
+  font-size:13px;
+  color:var(--muted);
+}
+.hidden{display:none}
+.screen{
+  min-height:100vh;
+  padding:22px;
+}
+.topbar{
+  background:var(--green);
+  color:white;
+  padding:16px 22px;
+  border-radius:18px;
+  margin-bottom:18px;
+}
+.panel{
+  background:white;
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:16px;
+}
+.action{
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:12px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  margin:8px 8px 0 0;
+  font-size:15px;
+}
+.secondary{background:#698f83}
+.module{
+  display:inline-block;
+  background:var(--green2);
+  padding:8px 12px;
+  border-radius:16px;
+  margin:4px;
+}
+</style>
+</head>
+<body>
+
+<div id="start" class="start">
+  <div class="card">
+    <div class="brand">
+      <h1>Digitaler Anamnese- und Befundassistent Logopädie</h1>
+      <p>Praxis Physio am Turm – Fachbereich Logopädie</p>
+      <p>Patientenzentrierte Dokumentation · Befundberichte · Verordnungsberichte · ICF-Ziele</p>
+    </div>
+
+    <div class="credit">
+      <strong>Konzeption und fachliche Entwicklung: Eva Bosma</strong><br>
+      Modulares logopädisches Dokumentationssystem für Praxis, Hausbesuch, Einrichtungen, Werkstätten, Kita und Schule.
+    </div>
+
+    <div class="grid">
+      <div class="btn" onclick="openScreen('patient')">
+        <h3>Patient öffnen</h3>
+        <div class="small">Bestehende Patientenakte öffnen und Verlauf fortsetzen.</div>
+      </div>
+      <div class="btn" onclick="openScreen('newpatient')">
+        <h3>Neuer Patient</h3>
+        <div class="small">Schnellaufnahme mit wenigen Pflichtfeldern.</div>
+      </div>
+      <div class="btn" onclick="openScreen('modules')">
+        <h3>Module auswählen</h3>
+        <div class="small">Hauptmodul und Nebenmodule festlegen.</div>
+      </div>
+      <div class="btn" onclick="openScreen('reports')">
+        <h3>Bericht erstellen</h3>
+        <div class="small">Befundbericht, Arztbericht, Verordnungsbericht oder ICF-Ziele.</div>
+      </div>
+      <div class="btn" onclick="openScreen('progress')">
+        <h3>Verlauf ergänzen</h3>
+        <div class="small">Fortschritte, Stabilisierung, Zielanpassung, Funktionserhalt.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Hinweis: Diese Version ist ein klickbarer Prototyp. In der ChatGPT-Vorschau kann Interaktivität eingeschränkt sein. Am besten Datei herunterladen und im Browser öffnen.
+    </div>
+  </div>
+</div>
+
+<div id="app" class="screen hidden">
+  <div class="topbar">
+    <strong>Logopädie-Assistent</strong><br>
+    Praxis Physio am Turm – Fachbereich Logopädie · Konzeption: Eva Bosma
+  </div>
+
+  <div class="panel">
+    <button class="action secondary" onclick="backHome()">← Zur Startseite</button>
+  </div>
+
+  <div class="panel" id="content"></div>
+</div>
+
+<script>
+function openScreen(type){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  const c = document.getElementById('content');
+
+  const screens = {
+    patient: `<h2>Patient öffnen</h2><p>Hier würde später die Patientenliste erscheinen.</p><div class="module">Max Mustermann</div><div class="module">Neue Suche</div>`,
+    newpatient: `<h2>Neuer Patient – Schnellaufnahme</h2>
+      <p>Nur wenige Pflichtfelder, alles andere später ergänzbar.</p>
+      <label>Nachname <input></label><br><br>
+      <label>Vorname <input></label><br><br>
+      <label>Geburtsdatum <input></label><br><br>
+      <label>ICD-Code <input></label><br><br>
+      <label>Indikationsschlüssel <input></label>`,
+    modules: `<h2>Module auswählen</h2>
+      <p>Ein Hauptmodul und beliebig viele Nebenmodule.</p>
+      <div class="module">Aphasie</div><div class="module">Dysphagie</div><div class="module">Kognition</div>
+      <div class="module">Syntax / Morphologie</div><div class="module">Phonologie</div><div class="module">Pragmatik</div>
+      <div class="module">UK</div><div class="module">Stimme</div><div class="module">Redefluss</div>
+      <div class="module">Mutismus</div><div class="module">CI / AVWS</div><div class="module">Narration</div>`,
+    reports: `<h2>Bericht erstellen</h2>
+      <p>Berichtstyp und Struktur auswählen.</p>
+      <div class="module">Befundbericht</div><div class="module">Arztbericht</div><div class="module">Verordnungsbericht</div>
+      <div class="module">Verlaufsbericht</div><div class="module">Therapieziele</div><div class="module">ICF-Ziele</div>`,
+    progress: `<h2>Verlauf ergänzen</h2>
+      <p>Fortschritte, Stabilisierung, Funktionserhalt und Zielanpassung dokumentieren.</p>
+      <textarea style="width:100%;min-height:120px;border-radius:12px;padding:12px;border:1px solid #ccc" placeholder="Kurze Verlaufsnotiz..."></textarea>`
+  };
+  c.innerHTML = screens[type] || screens.patient;
+}
+function backHome(){
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
